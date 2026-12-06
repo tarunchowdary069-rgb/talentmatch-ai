@@ -5,6 +5,7 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
+from app.parsers import MAX_RESUME_SIZE_BYTES
 from app.schemas import (
     DEFAULT_METHODOLOGY,
     CandidateRankingResponse,
@@ -56,13 +57,48 @@ def _sample_result() -> RankingResponse:
     )
 
 
-def test_ranking_requires_human_review_acknowledgement() -> None:
+def test_analyze_requires_a_valid_upload_and_human_review_acknowledgement() -> None:
     app = _run_app()
+    analyze_button = next(
+        button for button in app.button if button.label == "Analyze resumes"
+    )
+    assert analyze_button.disabled
 
-    next(button for button in app.button if button.label == "Analyze resumes").click()
+    app.get("file_uploader")[0].set_value(
+        ("synthetic.pdf", b"synthetic upload bytes", "application/pdf")
+    )
+    app.run(timeout=30)
+    assert next(
+        button for button in app.button if button.label == "Analyze resumes"
+    ).disabled
+
+    app.checkbox[0].check()
+    app.run(timeout=30)
+    assert not next(
+        button for button in app.button if button.label == "Analyze resumes"
+    ).disabled
+
+
+def test_upload_table_labels_rejected_and_oversized_files() -> None:
+    app = _run_app()
+    app.get("file_uploader")[0].set_value(
+        [
+            ("resume.txt", b"unsupported", "text/plain"),
+            (
+                "oversized.pdf",
+                b"x" * (MAX_RESUME_SIZE_BYTES + 1),
+                "application/pdf",
+            ),
+        ]
+    )
     app.run(timeout=30)
 
-    assert any("Acknowledge the human-review requirement" in item.value for item in app.error)
+    statuses = app.dataframe[0].value["Status"].tolist()
+    assert statuses[0].startswith("✕ Rejected")
+    assert statuses[1].startswith("⚠ Oversized")
+    assert next(
+        button for button in app.button if button.label == "Analyze resumes"
+    ).disabled
 
 
 def test_ranked_dashboard_shows_evidence_controls_and_textual_score_bands() -> None:
@@ -81,6 +117,14 @@ def test_ranked_dashboard_shows_evidence_controls_and_textual_score_bands() -> N
     assert len(app.dataframe) >= 1
 
 
+def test_methodology_and_responsible_use_are_collapsed_by_default() -> None:
+    app = _run_app()
+
+    expanders = {expander.label: expander for expander in app.expander}
+    assert expanders["Responsible use"].proto.expanded is False
+    assert expanders["Methodology and Responsible AI"].proto.expanded is False
+
+
 def test_dashboard_has_no_protected_candidate_fields_or_localhost_dependency() -> None:
     source = APP_PATH.read_text(encoding="utf-8")
     syntax_tree = ast.parse(source)
@@ -97,6 +141,7 @@ def test_dashboard_has_no_protected_candidate_fields_or_localhost_dependency() -
     )
     assert "requests" not in imported_modules
     assert "localhost" not in source.casefold()
+    assert "use_container_width" not in source
 
     candidate_fields = set(CandidateRankingResponse.model_fields)
     protected_fields = {
@@ -111,3 +156,14 @@ def test_dashboard_has_no_protected_candidate_fields_or_localhost_dependency() -
         "disability",
     }
     assert candidate_fields.isdisjoint(protected_fields)
+
+
+def test_custom_styles_support_both_themes_without_destructive_primary_color() -> None:
+    source = APP_PATH.read_text(encoding="utf-8")
+    assert "@media (prefers-color-scheme: light)" in source
+    assert "@media (prefers-color-scheme: dark)" in source
+    assert ".st-key-analyze_resumes button" in source
+    assert "background: #2563EB;" in source
+    assert "background: #1D4ED8;" in source
+    assert "#FF4B4B" not in source.upper()
+    assert '[data-testid="stFileUploaderDropzone"]' not in source

@@ -56,48 +56,20 @@ def _invalidate_ranking() -> None:
 
 
 def _inject_styles() -> None:
-    """Apply theme-aware brand styling without replacing native controls."""
+    """Style authored content and the single branded primary action."""
     st.markdown(
         """
         <style>
-        :root {
-            --tm-navy: #0F2747;
-            --tm-blue: #2563EB;
-            --tm-cyan: #38BDF8;
-            --tm-background: #F6F8FC;
-            --tm-text: #172033;
-            --tm-muted: #5F6B7A;
-            --tm-border: #D9E1EC;
-            --tm-shadow: 0 8px 22px rgba(15, 39, 71, 0.07);
-        }
-        [data-testid="stAppViewContainer"] {
-            background: var(--background-color, var(--tm-background));
-            color: var(--text-color, var(--tm-text));
-        }
-        [data-testid="stMainBlockContainer"] {
-            max-width: 1480px;
-            padding-top: 1.6rem;
-            padding-bottom: 3rem;
-        }
-        [data-testid="stHeader"] { background: transparent; }
-        [data-testid="stVerticalBlockBorderWrapper"] {
-            background: var(--secondary-background-color, #FFFFFF);
-            border: 1px solid var(--tm-border) !important;
-            border-radius: 14px !important;
-            box-shadow: var(--tm-shadow);
-        }
         .tm-hero {
-            padding: clamp(1.35rem, 3.5vw, 2.8rem);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 16px;
-            background: linear-gradient(115deg, #0F2747 0%, #173D69 72%, #1D4F83 100%);
-            color: #FFFFFF;
-            margin-bottom: 1rem;
+            padding: clamp(1rem, 2.8vw, 1.8rem);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            margin-bottom: .65rem;
         }
         .tm-hero .tm-eyebrow {
-            margin: 0 0 .45rem;
+            margin: 0 0 .3rem;
             color: #BAE6FD;
-            font-size: .78rem;
+            font-size: .74rem;
             font-weight: 700;
             letter-spacing: .12em;
             text-transform: uppercase;
@@ -105,130 +77,183 @@ def _inject_styles() -> None:
         .tm-hero h1 {
             margin: 0;
             color: #FFFFFF;
-            font-size: clamp(2rem, 4vw, 3rem);
+            font-size: clamp(1.8rem, 4vw, 2.65rem);
             line-height: 1.08;
             letter-spacing: -.035em;
         }
         .tm-hero .tm-subtitle {
-            margin: .55rem 0 .6rem;
+            margin: .35rem 0 .4rem;
             color: #EAF3FF;
-            font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+            font-size: clamp(1rem, 2vw, 1.3rem);
             font-weight: 650;
         }
         .tm-hero .tm-description {
             max-width: 850px;
             margin: 0;
             color: #E4EDF7;
-            line-height: 1.55;
+            line-height: 1.45;
         }
         .tm-badges {
             display: flex;
             flex-wrap: wrap;
-            gap: .55rem;
-            margin-top: 1.1rem;
+            gap: .4rem;
+            margin-top: .7rem;
         }
         .tm-badge {
             display: inline-flex;
             align-items: center;
-            min-height: 2rem;
-            padding: .35rem .75rem;
+            min-height: 1.75rem;
+            padding: .25rem .65rem;
             border: 1px solid rgba(186, 230, 253, .48);
             border-radius: 999px;
             background: rgba(255, 255, 255, .09);
             color: #F8FAFC;
-            font-size: .82rem;
+            font-size: .78rem;
             font-weight: 650;
         }
         .tm-responsible {
-            margin: .9rem 0 1.35rem;
-            padding: .95rem 1.1rem;
-            border: 1px solid #F3C969;
-            border-left: 5px solid #D99613;
-            border-radius: 12px;
-            background: #FEF3C7;
-            background: color-mix(in srgb, #FEF3C7 58%, var(--secondary-background-color, #FFFFFF));
-            color: #422006;
+            margin: .5rem 0 .75rem;
+            padding: .55rem .8rem;
+            border: 1px solid #F4B740;
+            border-left: 4px solid #F4B740;
+            border-radius: 9px;
+            background: #FFF7E6;
+            color: #5C3B00;
+            line-height: 1.4;
         }
-        .tm-responsible strong { display: block; margin-bottom: .2rem; }
-        .tm-responsible p { margin: 0; line-height: 1.5; }
-        .tm-step {
-            min-height: 4.65rem;
-            padding: .72rem .8rem;
-            border: 1px solid var(--tm-border);
-            border-radius: 12px;
-            background: var(--secondary-background-color, #FFFFFF);
+        .tm-responsible p { margin: 0; }
+        .tm-progress {
+            margin: .25rem 0 .8rem;
+        }
+        .tm-progress-list {
+            display: flex;
+            align-items: stretch;
+            gap: .45rem;
+        }
+        .tm-progress-step {
+            display: flex;
+            flex: 1 1 0;
+            min-width: 0;
+            align-items: center;
+            justify-content: space-between;
+            gap: .45rem;
+            padding: .42rem .6rem;
+            border: 1px solid var(--tm-progress-border, #D9E1EC);
+            border-radius: 8px;
+            background: var(--tm-progress-surface, #FFFFFF);
+            color: var(--tm-progress-text, #172033);
+            line-height: 1.25;
         }
         .tm-step-current {
-            border-color: var(--tm-blue);
-            box-shadow: inset 0 0 0 1px var(--tm-blue);
+            border-color: #2563EB;
+            box-shadow: inset 0 0 0 1px #2563EB;
         }
-        .tm-step-label { display: block; font-weight: 700; }
-        .tm-step-state { display: block; margin-top: .2rem; color: var(--tm-muted); font-size: .8rem; }
-        .tm-skill-list { display: flex; flex-wrap: wrap; gap: .45rem; }
+        .tm-progress-label {
+            min-width: 0;
+            font-weight: 650;
+            overflow-wrap: anywhere;
+        }
+        .tm-progress-state {
+            flex: 0 0 auto;
+            font-size: .75rem;
+            color: var(--tm-progress-text, #172033);
+        }
+        .tm-step-current .tm-progress-state { color: #2563EB; font-weight: 700; }
+        .tm-skill-list {
+            display: flex;
+            max-width: 100%;
+            flex-wrap: wrap;
+            gap: .4rem;
+        }
         .tm-skill {
             display: inline-flex;
-            padding: .38rem .62rem;
-            border: 1px solid #B7D1F8;
+            max-width: 100%;
+            padding: .3rem .55rem;
+            border: 1px solid var(--tm-skill-border, #D9E1EC);
             border-radius: 999px;
-            background: #EFF6FF;
-            color: #123B70;
+            background: var(--tm-skill-surface, #FFFFFF);
+            color: var(--tm-skill-text, #172033);
             font-size: .83rem;
             font-weight: 650;
+            overflow-wrap: anywhere;
         }
-        [data-testid="stFileUploaderDropzone"] {
-            border: 1px dashed var(--tm-border);
-            border-radius: 12px;
+        .st-key-analyze_resumes button:enabled {
+            background: #2563EB;
+            border-color: #2563EB;
+            color: #FFFFFF;
         }
-        button:focus-visible, input:focus-visible, textarea:focus-visible,
-        [role="combobox"]:focus-visible {
-            outline: 3px solid var(--tm-blue) !important;
-            outline-offset: 3px !important;
+        .st-key-analyze_resumes button:hover:enabled {
+            background: #1D4ED8;
+            border-color: #1D4ED8;
+            color: #FFFFFF;
         }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --tm-border: #34445B;
-                --tm-shadow: 0 8px 22px rgba(0, 0, 0, .24);
+        .st-key-analyze_resumes button:focus-visible {
+            outline: 3px solid #38BDF8;
+            outline-offset: 3px;
+        }
+        .st-key-analyze_resumes button:disabled {
+            background: transparent;
+            color: inherit;
+            opacity: 1;
+        }
+        @media (prefers-color-scheme: light) {
+            .tm-hero {
+                background: #0F2747;
+                color: #FFFFFF;
             }
             .tm-responsible {
-                border-color: #9A6B18;
-                background: #342B1A;
-                color: #FFF4D6;
+                background: #FFF7E6;
+                color: #5C3B00;
+                border-color: #F4B740;
+            }
+            .tm-badge {
+                border-color: rgba(186, 230, 253, .48);
+                background: rgba(255, 255, 255, .09);
+                color: #F8FAFC;
+            }
+            .tm-progress-step {
+                --tm-progress-surface: var(--secondary-background-color, #FFFFFF);
+                --tm-progress-text: var(--text-color, #172033);
+                --tm-progress-border: var(--border-color, #D9E1EC);
             }
             .tm-skill {
-                border-color: #315A8B;
-                background: #172B45;
-                color: #DCEBFF;
+                --tm-skill-surface: var(--secondary-background-color, #FFFFFF);
+                --tm-skill-text: var(--text-color, #172033);
+                --tm-skill-border: var(--border-color, #D9E1EC);
             }
         }
-        [data-theme="dark"] {
-            --tm-border: #34445B;
-            --tm-shadow: 0 8px 22px rgba(0, 0, 0, .24);
-        }
-        [data-theme="dark"] .tm-responsible {
-            border-color: #9A6B18;
-            background: #342B1A;
-            color: #FFF4D6;
-        }
-        [data-theme="dark"] .tm-skill {
-            border-color: #315A8B;
-            background: #172B45;
-            color: #DCEBFF;
-        }
-        @media (max-width: 720px) {
-            [data-testid="stMainBlockContainer"] {
-                padding-left: .85rem;
-                padding-right: .85rem;
+        @media (prefers-color-scheme: dark) {
+            .tm-hero {
+                background: #111C2E;
+                color: #F3F7FC;
             }
-            div[data-testid="stHorizontalBlock"] {
-                flex-wrap: wrap !important;
-                gap: .75rem !important;
+            .tm-responsible {
+                background: #FFF7E6;
+                color: #5C3B00;
+                border-color: #F4B740;
             }
-            div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {
-                flex: 1 1 100% !important;
-                min-width: 100% !important;
+            .tm-badge {
+                border-color: rgba(186, 230, 253, .48);
+                background: rgba(255, 255, 255, .09);
+                color: #F8FAFC;
             }
-            .tm-step { min-height: auto; }
-            .tm-hero { margin-left: 0; margin-right: 0; }
+            .tm-progress-step {
+                --tm-progress-surface: var(--secondary-background-color, #111C2E);
+                --tm-progress-text: var(--text-color, #F3F7FC);
+                --tm-progress-border: var(--border-color, #334155);
+            }
+            .tm-step-current .tm-progress-state { color: #93C5FD; }
+            .tm-skill {
+                --tm-skill-surface: var(--secondary-background-color, #111C2E);
+                --tm-skill-text: var(--text-color, #F3F7FC);
+                --tm-skill-border: var(--border-color, #334155);
+            }
+        }
+        @media (max-width: 767px) {
+            .tm-progress-list { flex-direction: column; gap: .3rem; }
+            .tm-progress-step { padding: .38rem .55rem; }
+            .tm-hero { padding: 1rem; }
+            .tm-responsible { margin: .4rem 0 .65rem; }
         }
         </style>
         """,
@@ -257,34 +282,49 @@ def _detected_job_skills(job_description: str) -> tuple[list[str], str | None]:
 
 def _render_progress(
     job_description: str,
-    uploaded_files: list,
     result: RankingResponse | None,
 ) -> None:
-    """Show explicit workflow labels and text states at every viewport size."""
+    """Render a compact, responsive workflow status indicator."""
     if result is not None:
         current_step = 3
-    elif uploaded_files:
-        current_step = 2
-    elif job_description.strip():
-        current_step = 2
-    else:
+    elif not job_description.strip():
         current_step = 1
+    else:
+        current_step = 2
     steps = ("Define role", "Upload resumes", "Review evidence", "Export decisions")
-    columns = st.columns(4, gap="small")
-    for index, (column, label) in enumerate(zip(columns, steps, strict=True), start=1):
-        state = "Complete" if index < current_step else (
-            "Current step" if index == current_step else "Next step"
+    progress_items = []
+    for index, label in enumerate(steps, start=1):
+        state = (
+            "Complete"
+            if index < current_step
+            else "Current"
+            if index == current_step
+            else "Upcoming"
         )
-        class_name = "tm-step tm-step-current" if index == current_step else "tm-step"
-        column.markdown(
-            f'<div class="{class_name}"><span class="tm-step-label">Step {index}: {label}</span>'
-            f'<span class="tm-step-state">{state}</span></div>',
-            unsafe_allow_html=True,
+        class_name = (
+            "tm-progress-step tm-step-current"
+            if index == current_step
+            else "tm-progress-step"
         )
+        aria_current = ' aria-current="step"' if index == current_step else ""
+        progress_items.append(
+            f'<div class="{class_name}" role="listitem"'
+            f"{aria_current}>"
+            f'<span class="tm-progress-label">{index}. {html.escape(label)}</span>'
+            f'<span class="tm-progress-state">{state}</span></div>'
+        )
+    st.markdown(
+        '<nav class="tm-progress" aria-label="Workflow progress">'
+        '<div class="tm-progress-list" role="list">'
+        + "".join(progress_items)
+        + "</div></nav>",
+        unsafe_allow_html=True,
+    )
 
 
 def _render_job_skills(skills: list[str], error: str | None) -> None:
     """Render detected required skills as readable text and visual chips."""
+    st.caption(f"{len(skills)} required skills detected.")
     if error:
         st.warning(f"Required skills could not be detected: {error}")
     elif not skills:
@@ -312,8 +352,8 @@ def _render_ranking(result: RankingResponse) -> None:
     metric_columns[2].metric("Highest evidence score", f"{highest_score:.2f} / 100")
     metric_columns[3].metric("Median score", f"{median(scores):.2f} / 100")
     st.caption(
-        "Evidence bands are descriptive only: Strong evidence (70-100), "
-        "Moderate evidence (40-69.99), Limited evidence (0-39.99). "
+        "Evidence bands are descriptive only: Strong evidence (70.00-100.00), "
+        "Moderate evidence (40.00-69.99), Limited evidence (0.00-39.99). "
         "They are not hiring recommendations."
     )
 
@@ -352,9 +392,9 @@ def _render_ranking(result: RankingResponse) -> None:
     chart_rows = [
         {
             "Candidate ID": candidate.candidate_id,
-            "Final score": candidate.final_score,
-            "Text similarity": candidate.text_similarity,
-            "Skill coverage": candidate.skill_coverage,
+            "Final score": round(candidate.final_score, 2),
+            "Text similarity": round(candidate.text_similarity, 2),
+            "Skill coverage": round(candidate.skill_coverage, 2),
         }
         for candidate in candidates
     ]
@@ -473,8 +513,18 @@ def _render_ranking(result: RankingResponse) -> None:
     )
 
 
+def _render_responsible_use() -> None:
+    """Keep the full responsible-use requirement available without dominating."""
+    with st.expander("Responsible use", expanded=False):
+        st.write(RESPONSIBLE_USE_NOTICE)
+        st.write(
+            "Every candidate assessment requires meaningful human review. "
+            "Do not use the system to make or automate hiring decisions."
+        )
+
+
 def _render_methodology() -> None:
-    """Make scoring, responsible use, and extraction limitations inspectable."""
+    """Make scoring, privacy commitments, and extraction limitations inspectable."""
     with st.expander("Methodology and Responsible AI", expanded=False):
         st.markdown("### Scoring methodology")
         st.markdown(
@@ -492,7 +542,6 @@ def _render_methodology() -> None:
             "they do not affect scoring. Protected personal attributes are not "
             "inferred, displayed, or used."
         )
-        st.warning(RESPONSIBLE_USE_NOTICE)
         st.markdown("### Limitations")
         st.write(
             "Keyword and phrase matching can miss equivalent wording or context. "
@@ -521,7 +570,7 @@ st.markdown(
       <p class="tm-eyebrow">Talent analytics workspace</p>
       <h1 id="talentmatch-title">TalentMatch AI</h1>
       <p class="tm-subtitle">Explainable Resume Intelligence</p>
-      <p class="tm-description">Compare role-related evidence using transparent text similarity and skill coverage. Keep the final assessment with qualified human reviewers.</p>
+      <p class="tm-description">Compare role-related evidence using transparent text similarity and skill coverage.</p>
       <div class="tm-badges" role="list" aria-label="Methodology safeguards">
         <span class="tm-badge" role="listitem">TF-IDF</span>
         <span class="tm-badge" role="listitem">Skill Coverage</span>
@@ -532,170 +581,174 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.markdown(
-    f'<div class="tm-responsible" role="note"><strong>Responsible use</strong>'
-    f"<p>{html.escape(RESPONSIBLE_USE_NOTICE)}</p></div>",
+    '<div class="tm-responsible" role="note">'
+    "<p><strong>Decision-support only.</strong> Rankings require meaningful "
+    "human review and must not be used for automatic hiring decisions.</p></div>",
     unsafe_allow_html=True,
 )
 
 if error := st.session_state.get("sample_job_error"):
     st.error(f"Sample job description unavailable: {error}")
 
-st.markdown("## Review workflow")
-current_result = st.session_state.get("ranking_result")
 job_description = st.session_state["job_description"]
 job_skills, job_skills_error = _detected_job_skills(job_description)
-current_uploads = st.session_state.get("resume_uploads") or []
-_render_progress(job_description, current_uploads, current_result)
+current_result = st.session_state.get("ranking_result")
+st.caption("Application progress")
+_render_progress(job_description, current_result)
 
-role_column, skills_column = st.columns([1.45, 1], gap="large")
-with role_column:
-    with st.container(border=True):
-        st.markdown("### 1. Define the role")
-        job_description = st.text_area(
-            "Job description",
-            key="job_description",
-            height=300,
-            width="stretch",
-            on_change=_invalidate_ranking,
-            help=(
-                "Describe role requirements only. Do not enter applicant names "
-                "or other personal information."
-            ),
-        )
-        st.caption("The description is used to identify job-related text and required skills.")
-with skills_column:
-    with st.container(border=True):
-        st.markdown("### Detected required skills")
-        _render_job_skills(job_skills, job_skills_error)
+with st.grid("auto", min_column_width=400, gap="medium") as role_grid:
+    with role_grid.cell():
+        with st.container(border=True):
+            st.markdown("### Define the role")
+            job_description = st.text_area(
+                "Job description",
+                key="job_description",
+                height=220,
+                width="stretch",
+                on_change=_invalidate_ranking,
+                help=(
+                    "Describe role requirements only. Do not enter applicant names "
+                    "or other personal information."
+                ),
+            )
+            st.caption(
+                "The description is used to identify role-related text and required skills."
+            )
+    with role_grid.cell():
+        with st.container(border=True):
+            st.markdown("### Detected required skills")
+            _render_job_skills(job_skills, job_skills_error)
 
-st.markdown("## Upload resumes")
+st.markdown("## Resume uploads")
 with st.container(border=True):
-    st.markdown("### 2. Add candidate documents")
     st.write(
-        "PDF and DOCX only. Maximum 5 MB per file and 20 resumes per analysis. "
+        "PDF or DOCX · 5 MB maximum per file · 20 files maximum. "
         "Documents are processed in memory and are not saved permanently."
     )
     uploaded_files = st.file_uploader(
         "Select PDF or DOCX resumes",
-        type=["pdf", "docx"],
         accept_multiple_files=True,
         max_upload_size=5,
         width="stretch",
         key="resume_uploads",
         on_change=_invalidate_ranking,
-        help="Upload one or more resumes; a generated candidate ID is used for scoring.",
+        help=(
+            "Only PDF or DOCX files can be analyzed. Other formats are marked "
+            "rejected; generated candidate IDs are used for scoring."
+        ),
     ) or []
-    st.caption(f"{len(uploaded_files)} of {MAX_RESUMES_PER_REQUEST} resume slots selected.")
+    st.caption(
+        f"{len(uploaded_files)} selected · maximum {MAX_RESUMES_PER_REQUEST} resumes."
+    )
+
+    upload_validations = [
+        (upload, validate_upload_metadata(upload.name, upload.size))
+        for upload in uploaded_files
+    ]
+    valid_uploads = [
+        upload for upload, validation in upload_validations if validation.is_valid
+    ]
+    over_request_limit = len(uploaded_files) > MAX_RESUMES_PER_REQUEST
+    result = st.session_state.get("ranking_result")
+    if uploaded_files:
+        validation_rows = []
+        for upload, validation in upload_validations:
+            if over_request_limit:
+                status = (
+                    f"✕ Rejected — request maximum is {MAX_RESUMES_PER_REQUEST} files."
+                )
+            elif upload.size > MAX_RESUME_SIZE_BYTES:
+                status = "⚠ Oversized — 5 MB maximum."
+            elif validation.is_valid:
+                status = (
+                    "✓ Valid — analyzed; human review required."
+                    if isinstance(result, RankingResponse)
+                    else "✓ Valid — ready for analysis."
+                )
+            else:
+                status = f"✕ Rejected — {validation.message}"
+            validation_rows.append(
+                {
+                    "Filename": upload.name,
+                    "Size": f"{upload.size / (1024 * 1024):.2f} MB",
+                    "Status": status,
+                }
+            )
+        st.dataframe(
+            validation_rows,
+            hide_index=True,
+            height=min(220, 72 + len(validation_rows) * 36),
+            width="stretch",
+            alt="Selected resume filenames, file sizes, and text validation status.",
+        )
+    else:
+        st.caption("No documents selected yet.")
 
     acknowledged = st.checkbox(
         ACKNOWLEDGEMENT_LABEL,
         key="human_review_acknowledged",
         help="Required before the ranking pipeline can run.",
     )
+    uploads_are_valid = (
+        bool(valid_uploads)
+        and len(valid_uploads) == len(uploaded_files)
+        and not over_request_limit
+    )
+    can_analyze = (
+        uploads_are_valid
+        and acknowledged
+        and bool(job_description.strip())
+    )
     analyze_clicked = st.button(
         "Analyze resumes",
         type="primary",
         width="stretch",
-        help="Parses the selected documents and runs the existing 70/30 scoring pipeline.",
+        key="analyze_resumes",
+        disabled=not can_analyze,
+        help="Runs the existing 70/30 scoring pipeline after validation.",
     )
+
+    if not can_analyze:
+        if not acknowledged:
+            st.caption("Select the human-review acknowledgement to enable analysis.")
+        elif not job_description.strip():
+            st.caption("Enter a job description to enable analysis.")
+        elif not uploaded_files or not valid_uploads:
+            st.caption("Upload at least one valid PDF or DOCX resume to continue.")
+        elif over_request_limit:
+            st.caption("Remove files until no more than 20 resumes are selected.")
+        elif not uploads_are_valid:
+            st.caption("Remove rejected or oversized files before analysis.")
+
     if analyze_clicked:
         st.session_state["ranking_result"] = None
         st.session_state["ranking_error"] = None
-        if not acknowledged:
-            st.session_state["ranking_error"] = (
-                "Acknowledge the human-review requirement before analysis."
+        uploads = [
+            ResumeUpload(filename=upload.name, content=upload.getvalue())
+            for upload in uploaded_files
+        ]
+        try:
+            st.session_state["ranking_result"] = rank_uploaded_resumes(
+                job_description, uploads
             )
-        elif not job_description.strip():
-            st.session_state["ranking_error"] = "Enter a nonblank job description."
-        elif not uploaded_files:
-            st.session_state["ranking_error"] = "Upload at least one PDF or DOCX resume."
-        elif len(uploaded_files) > MAX_RESUMES_PER_REQUEST:
-            st.session_state["ranking_error"] = (
-                f"Upload no more than {MAX_RESUMES_PER_REQUEST} resumes at a time."
-            )
+        except StreamlitServiceError as error:
+            st.session_state["ranking_error"] = str(error)
         else:
-            validations = [
-                validate_upload_metadata(upload.name, upload.size)
-                for upload in uploaded_files
-            ]
-            invalid_file = next(
-                (
-                    (upload, validation)
-                    for upload, validation in zip(
-                        uploaded_files, validations, strict=True
-                    )
-                    if not validation.is_valid
-                ),
-                None,
-            )
-            if invalid_file is not None:
-                upload, validation = invalid_file
-                st.session_state["ranking_error"] = (
-                    f"{upload.name}: {validation.message}"
-                )
-            else:
-                uploads = [
-                    ResumeUpload(filename=upload.name, content=upload.getvalue())
-                    for upload in uploaded_files
-                ]
-                try:
-                    st.session_state["ranking_result"] = rank_uploaded_resumes(
-                        job_description, uploads
-                    )
-                except StreamlitServiceError as error:
-                    st.session_state["ranking_error"] = str(error)
-                else:
-                    st.rerun()
+            st.rerun()
 
     if st.session_state.get("ranking_error"):
         st.error(st.session_state["ranking_error"])
-    result = st.session_state.get("ranking_result")
-    if uploaded_files:
-        validation_rows = []
-        over_limit = len(uploaded_files) > MAX_RESUMES_PER_REQUEST
-        for upload in uploaded_files:
-            validation = validate_upload_metadata(upload.name, upload.size)
-            if over_limit:
-                status = f"Not ready - maximum {MAX_RESUMES_PER_REQUEST} files per request."
-            elif isinstance(result, RankingResponse):
-                status = "Analyzed - human review required."
-            elif validation.is_valid:
-                status = validation.message
-            else:
-                status = f"Not ready - {validation.message}"
-            validation_rows.append(
-                {
-                    "Filename": upload.name,
-                    "Size": f"{upload.size / (1024 * 1024):.2f} MB",
-                    "Validation status": status,
-                }
-            )
-        st.dataframe(
-            validation_rows,
-            hide_index=True,
-            height=min(240, 80 + len(validation_rows) * 38),
-            width="stretch",
-            alt="Per-file resume validation status, filename, and size.",
-        )
-    else:
-        st.caption("No documents selected yet.")
-
-if not uploaded_files and not isinstance(
-    st.session_state.get("ranking_result"), RankingResponse
-):
-    with st.container(border=True):
-        st.markdown("### Your evidence workspace is ready")
-        st.write(
-            "Start by confirming the role requirements, then add PDF or DOCX "
-            "resumes. The dashboard will show evidence and score components for "
-            "human review without displaying full resume text."
-        )
 
 result = st.session_state.get("ranking_result")
 if isinstance(result, RankingResponse):
     _render_ranking(result)
 else:
     st.markdown("## Candidate evidence")
-    st.info("Ranked evidence will appear here after you acknowledge human review and analyze resumes.")
+    st.markdown(
+        "**Upload resumes**  \n"
+        "**Confirm human review**  \n"
+        "**Analyze evidence**"
+    )
 
+_render_responsible_use()
 _render_methodology()
