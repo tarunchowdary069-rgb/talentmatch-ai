@@ -1,0 +1,13 @@
+Machine Learning Engineer
+
+We are seeking an engineer to build and evaluate practical machine-learning
+systems and text-processing workflows.
+
+Required skills:
+- Python
+- Machine Learning
+- scikit-learn
+- SQL
+
+Responsibilities include developing reproducible pipelines, communicating
+evaluation results, and collaborating with product and engineering teams.

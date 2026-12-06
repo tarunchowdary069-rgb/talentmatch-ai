@@ -1,0 +1,11 @@
+fastapi
+httpx
+python-docx
+python-multipart
+pymupdf
+pytest
+requests
+scikit-learn
+spacy
+streamlit
+uvicorn

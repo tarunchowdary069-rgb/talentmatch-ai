@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Python",
+    "aliases": ["Python 3"]
+  },
+  {
+    "name": "Machine Learning",
+    "aliases": ["ML", "statistical learning"]
+  },
+  {
+    "name": "scikit-learn",
+    "aliases": ["sklearn"]
+  },
+  {
+    "name": "Natural Language Processing",
+    "aliases": ["NLP"]
+  },
+  {
+    "name": "SQL",
+    "aliases": ["Structured Query Language"]
+  },
+  {
+    "name": "FastAPI",
+    "aliases": []
+  },
+  {
+    "name": "Docker",
+    "aliases": []
+  },
+  {
+    "name": "Git",
+    "aliases": []
+  },
+  {
+    "name": "Streamlit",
+    "aliases": []
+  },
+  {
+    "name": "spaCy",
+    "aliases": ["Spacy"]
+  },
+  {
+    "name": "PyMuPDF",
+    "aliases": ["fitz"]
+  },
+  {
+    "name": "python-docx",
+    "aliases": ["python docx"]
+  }
+]
