@@ -1,12 +1,15 @@
 """Premium, in-process Streamlit dashboard for explainable resume ranking."""
 
 import hashlib
+import hmac
 import html
+import os
 from statistics import median
 import sys
 from pathlib import Path
 
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -36,17 +39,149 @@ RESPONSIBLE_USE_NOTICE = (
 ACKNOWLEDGEMENT_LABEL = (
     "I understand this tool supports human review and does not make hiring decisions."
 )
+AUTHENTICATION_KEY = "talentmatch_authenticated"
+LOGIN_PASSWORD_KEY = "talentmatch_login_password"
 
 st.set_page_config(
     page_title="TalentMatch AI | Resume Intelligence",
     layout="wide",
 )
 
-
 @st.cache_data(show_spinner=False)
 def _load_sample_description() -> str:
     """Cache only the static, synthetic sample job description."""
     return load_sample_job_description()
+
+
+def _configured_access_password() -> str | None:
+    """Read the access password from Streamlit Secrets or the local environment."""
+    try:
+        configured_password = st.secrets["TALENTMATCH_ACCESS_PASSWORD"]
+    except (KeyError, StreamlitSecretNotFoundError):
+        configured_password = None
+    if not isinstance(configured_password, str) or not configured_password:
+        configured_password = os.getenv("TALENTMATCH_ACCESS_PASSWORD")
+    if not isinstance(configured_password, str) or not configured_password:
+        return None
+    return configured_password
+
+
+def _inject_login_styles() -> None:
+    """Style only the restricted-access screen while inheriting widget themes."""
+    st.markdown(
+        """
+        <style>
+        .tm-login {
+            max-width: 720px;
+            margin: clamp(1.5rem, 8vh, 5rem) auto 1rem;
+            padding: clamp(1.25rem, 4vw, 2.5rem);
+            border: 1px solid var(--border-color, #D9E1EC);
+            border-radius: 16px;
+            background: var(--secondary-background-color, #FFFFFF);
+            color: var(--text-color, #172033);
+        }
+        .tm-login h1 {
+            margin: 0;
+            color: #2563EB;
+            font-size: clamp(1.8rem, 7vw, 2.6rem);
+            line-height: 1.1;
+        }
+        .tm-login .tm-login-subtitle {
+            margin: .35rem 0 1rem;
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            font-weight: 650;
+        }
+        .tm-login .tm-login-description {
+            margin: 0;
+            color: var(--text-color, #172033);
+            line-height: 1.5;
+        }
+        @media (prefers-color-scheme: light) {
+            .tm-login {
+                --border-color: #D9E1EC;
+                --secondary-background-color: #FFFFFF;
+                --text-color: #172033;
+            }
+        }
+        @media (prefers-color-scheme: dark) {
+            .tm-login {
+                --border-color: #334155;
+                --secondary-background-color: #111C2E;
+                --text-color: #F3F7FC;
+            }
+        }
+        @media (max-width: 480px) {
+            .tm-login { margin: 1rem auto; }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def _process_login_attempt(configured_password: str) -> None:
+    """Compare the submitted value and clear its widget state before rerunning."""
+    submitted_password = st.session_state.get(LOGIN_PASSWORD_KEY, "")
+    if hmac.compare_digest(
+        submitted_password.encode("utf-8"),
+        configured_password.encode("utf-8"),
+    ):
+        st.session_state[AUTHENTICATION_KEY] = True
+        st.session_state.pop("talentmatch_login_error", None)
+    else:
+        st.session_state["talentmatch_login_error"] = True
+    st.session_state[LOGIN_PASSWORD_KEY] = ""
+
+
+def _render_login(configured_password: str) -> None:
+    """Render a password form and authenticate without retaining credentials."""
+    _inject_login_styles()
+    st.markdown(
+        """
+        <section class="tm-login" aria-labelledby="talentmatch-login-title">
+          <h1 id="talentmatch-login-title">TalentMatch AI</h1>
+          <p class="tm-login-subtitle">Explainable Resume Intelligence</p>
+          <p class="tm-login-description">Access to this workspace is restricted.</p>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
+    with st.form("talentmatch_login_form", clear_on_submit=True):
+        st.text_input(
+            "Password",
+            type="password",
+            key=LOGIN_PASSWORD_KEY,
+            autocomplete="current-password",
+        )
+        st.form_submit_button(
+            "Sign in",
+            width="stretch",
+            on_click=_process_login_attempt,
+            args=(configured_password,),
+        )
+    if st.session_state.pop("talentmatch_login_error", False):
+        st.error("Incorrect password.")
+
+
+def _clear_protected_session_state() -> None:
+    """Clear authentication, resume uploads, and derived dashboard state."""
+    st.session_state[AUTHENTICATION_KEY] = False
+    for key in (
+        LOGIN_PASSWORD_KEY,
+        "talentmatch_login_error",
+        "ranking_result",
+        "ranking_error",
+        "resume_uploads",
+        "job_description",
+        "job_skills",
+        "job_skills_digest",
+        "job_skills_error",
+        "human_review_acknowledged",
+        "comparison_first_candidate",
+        "comparison_second_candidate",
+        "sample_job_error",
+    ):
+        st.session_state.pop(key, None)
 
 
 def _invalidate_ranking() -> None:
@@ -550,6 +685,19 @@ def _render_methodology() -> None:
             "the candidate lacks it. This synthetic prototype is not validated "
             "for production hiring."
         )
+
+
+if st.session_state.get(AUTHENTICATION_KEY) is not True:
+    access_password = _configured_access_password()
+    if access_password is None:
+        st.error("Application access is not configured.")
+        st.stop()
+    _render_login(access_password)
+    st.stop()
+
+if st.sidebar.button("Sign out", key="talentmatch_sign_out"):
+    _clear_protected_session_state()
+    st.rerun()
 
 
 if "ranking_result" not in st.session_state:
