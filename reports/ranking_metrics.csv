@@ -1,0 +1,7 @@
+metric,value,definition
+Precision@3,0.6666666666666666,Relevant candidates in top 3 divided by 3.
+Recall@3,0.6666666666666666,Relevant candidates in top 3 divided by all grade >= 2 candidates.
+Mean Reciprocal Rank,1.0,Reciprocal predicted rank of the first relevant candidate.
+Spearman rank correlation,0.8827348295047495,Spearman correlation of human grade and negative predicted rank.
+Parser success rate,1.0,Successfully parsed resumes divided by six expected resumes.
+Strong-vs-irrelevant score separation,32.685,"Mean grade-3 final score minus mean grade-0 final score, in points."
