@@ -9,10 +9,14 @@ from docx import Document
 from app.parsers import MAX_RESUME_SIZE_BYTES
 from app.streamlit_service import (
     MAX_RESUMES_PER_REQUEST,
+    RANKING_CSV_FILENAME,
     ResumeUpload,
     StreamlitServiceError,
     rank_uploaded_resumes,
     ranking_to_csv,
+    score_band,
+    validate_comparison_ids,
+    validate_upload_metadata,
 )
 
 
@@ -95,6 +99,15 @@ def test_rejects_empty_upload_collection() -> None:
         rank_uploaded_resumes("Python developer", [])
 
 
+def test_upload_metadata_validation_reports_limits_without_parsing() -> None:
+    assert validate_upload_metadata("resume.PDF", 1024).is_valid
+    assert validate_upload_metadata("resume.txt", 1024).message.startswith("Only PDF")
+    assert validate_upload_metadata("resume.docx", 0).message == "This file is empty."
+    assert validate_upload_metadata("resume.pdf", MAX_RESUME_SIZE_BYTES + 1).message == (
+        "Each resume must be no larger than 5 MB."
+    )
+
+
 def test_tied_candidates_keep_upload_order_and_generated_ids() -> None:
     result = rank_uploaded_resumes(
         "Python SQL",
@@ -113,6 +126,31 @@ def test_tied_candidates_keep_upload_order_and_generated_ids() -> None:
     ]
 
 
+def test_ranking_is_deterministic_for_identical_upload_inputs() -> None:
+    uploads = [
+        _upload("first.docx", "Skills", "Python SQL"),
+        _upload("second.docx", "Skills", "Python SQL"),
+    ]
+    first = rank_uploaded_resumes("Python SQL", uploads)
+    repeated = rank_uploaded_resumes("Python SQL", uploads)
+
+    def signature(result):
+        return [
+            (
+                item.candidate_id,
+                item.rank,
+                item.final_score,
+                item.text_similarity,
+                item.skill_coverage,
+                item.matched_skills,
+                item.missing_skills,
+            )
+            for item in result.ranking
+        ]
+
+    assert signature(first) == signature(repeated)
+
+
 def test_csv_export_contains_rank_fields_without_resume_text() -> None:
     result = rank_uploaded_resumes(
         "Python SQL",
@@ -125,7 +163,11 @@ def test_csv_export_contains_rank_fields_without_resume_text() -> None:
     assert rows[0]["candidate_id"] == "CAND-001"
     assert rows[0]["filename"] == "resume.docx"
     assert rows[0]["review_required"] == "True"
+    assert rows[0]["final_score"].count(".") == 1
+    assert len(rows[0]["final_score"].split(".")[1]) == 2
+    assert rows[0]["matched_skill_count"] == "2"
     assert "Python SQL" not in rows[0].values()
+    assert RANKING_CSV_FILENAME == "TalentMatch_AI_Candidate_Ranking.csv"
 
 
 def test_csv_export_neutralizes_spreadsheet_formula_filenames() -> None:
@@ -137,3 +179,38 @@ def test_csv_export_neutralizes_spreadsheet_formula_filenames() -> None:
     rows = list(csv.DictReader(StringIO(ranking_to_csv(result))))
 
     assert rows[0]["filename"] == "'=SUM(1,1).docx"
+
+
+@pytest.mark.parametrize(
+    ("score", "expected_band"),
+    [
+        (100, "Strong evidence"),
+        (70, "Strong evidence"),
+        (69.99, "Moderate evidence"),
+        (40, "Moderate evidence"),
+        (39.99, "Limited evidence"),
+        (0, "Limited evidence"),
+    ],
+)
+def test_score_bands_are_display_only_labels(score: float, expected_band: str) -> None:
+    assert score_band(score) == expected_band
+
+
+@pytest.mark.parametrize(
+    ("first_id", "second_id", "message"),
+    [
+        ("CAND-001", "CAND-001", "two different"),
+        ("CAND-001", "CAND-003", "current ranking"),
+    ],
+)
+def test_candidate_comparison_rejects_duplicate_or_unknown_ids(
+    first_id: str, second_id: str, message: str
+) -> None:
+    with pytest.raises(StreamlitServiceError, match=message):
+        validate_comparison_ids(first_id, second_id, ["CAND-001", "CAND-002"])
+
+
+def test_candidate_comparison_accepts_two_distinct_ranked_ids() -> None:
+    assert validate_comparison_ids(
+        "CAND-001", "CAND-002", ["CAND-001", "CAND-002"]
+    ) == ("CAND-001", "CAND-002")

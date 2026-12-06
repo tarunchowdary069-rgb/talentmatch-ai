@@ -3,6 +3,7 @@
 import csv
 from dataclasses import dataclass
 from io import StringIO
+import math
 from pathlib import Path, PurePath
 from typing import Sequence
 
@@ -28,6 +29,7 @@ from app.schemas import (
 from app.skills import SkillExtractionError, extract_skills
 
 MAX_RESUMES_PER_REQUEST = 20
+RANKING_CSV_FILENAME = "TalentMatch_AI_Candidate_Ranking.csv"
 SAMPLE_JOB_DESCRIPTION_PATH = (
     Path(__file__).resolve().parent.parent / "data" / "sample_job_description.txt"
 )
@@ -45,6 +47,14 @@ class ResumeUpload:
     content: bytes
 
 
+@dataclass(frozen=True)
+class UploadValidation:
+    """Safe, user-facing metadata validation for one selected file."""
+
+    is_valid: bool
+    message: str
+
+
 def load_sample_job_description() -> str:
     """Read the repository's sample job description without caching user data."""
     try:
@@ -58,6 +68,21 @@ def load_sample_job_description() -> str:
     return description
 
 
+def validate_upload_metadata(filename: str, size_bytes: int) -> UploadValidation:
+    """Validate a selected filename and size without reading or parsing its content."""
+    if not isinstance(filename, str) or not filename.strip():
+        return UploadValidation(False, "A filename is required.")
+    if isinstance(size_bytes, bool) or not isinstance(size_bytes, int) or size_bytes < 0:
+        return UploadValidation(False, "The file size could not be validated.")
+    if PurePath(filename).suffix.lower() not in SUPPORTED_EXTENSIONS:
+        return UploadValidation(False, "Only PDF and DOCX resumes are accepted.")
+    if size_bytes == 0:
+        return UploadValidation(False, "This file is empty.")
+    if size_bytes > MAX_RESUME_SIZE_BYTES:
+        return UploadValidation(False, "Each resume must be no larger than 5 MB.")
+    return UploadValidation(True, "Ready for analysis.")
+
+
 def _validate_uploads(uploads: Sequence[ResumeUpload]) -> None:
     """Validate request count, file metadata, formats, and byte limits."""
     if not uploads:
@@ -69,14 +94,11 @@ def _validate_uploads(uploads: Sequence[ResumeUpload]) -> None:
     for upload in uploads:
         if not isinstance(upload, ResumeUpload):
             raise StreamlitServiceError("Each upload must include a filename and file bytes.")
-        if not upload.filename.strip():
-            raise StreamlitServiceError("Every uploaded resume needs a filename.")
         if not isinstance(upload.content, bytes):
             raise StreamlitServiceError("Uploaded resume data must be bytes.")
-        if PurePath(upload.filename).suffix.lower() not in SUPPORTED_EXTENSIONS:
-            raise StreamlitServiceError("Only PDF and DOCX resumes are accepted.")
-        if len(upload.content) > MAX_RESUME_SIZE_BYTES:
-            raise StreamlitServiceError("Each resume must be no larger than 5 MB.")
+        validation = validate_upload_metadata(upload.filename, len(upload.content))
+        if not validation.is_valid:
+            raise StreamlitServiceError(validation.message)
 
 
 def rank_uploaded_resumes(
@@ -143,6 +165,7 @@ def ranking_to_csv(result: RankingResponse) -> str:
         "final_score",
         "text_similarity",
         "skill_coverage",
+        "matched_skill_count",
         "matched_skills",
         "missing_skills",
         "candidate_skills",
@@ -156,6 +179,9 @@ def ranking_to_csv(result: RankingResponse) -> str:
         row["matched_skills"] = "; ".join(candidate.matched_skills)
         row["missing_skills"] = "; ".join(candidate.missing_skills)
         row["candidate_skills"] = "; ".join(candidate.candidate_skills)
+        row["matched_skill_count"] = len(candidate.matched_skills)
+        for field in ("final_score", "text_similarity", "skill_coverage"):
+            row[field] = f"{row[field]:.2f}"
         writer.writerow({field: _spreadsheet_safe(row[field]) for field in fieldnames})
     return output.getvalue()
 
@@ -165,3 +191,31 @@ def _spreadsheet_safe(value: object) -> object:
     if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")):
         return f"'{value}"
     return value
+
+
+def score_band(score: float) -> str:
+    """Describe score strength for display without changing or interpreting ranking."""
+    if (
+        isinstance(score, bool)
+        or not isinstance(score, (int, float))
+        or not math.isfinite(score)
+        or not 0 <= score <= 100
+    ):
+        raise ValueError("Evidence scores must be finite values between 0 and 100.")
+    if score >= 70:
+        return "Strong evidence"
+    if score >= 40:
+        return "Moderate evidence"
+    return "Limited evidence"
+
+
+def validate_comparison_ids(
+    first_id: str, second_id: str, available_ids: Sequence[str]
+) -> tuple[str, str]:
+    """Require a comparison pair to contain two distinct available candidate IDs."""
+    available = set(available_ids)
+    if first_id not in available or second_id not in available:
+        raise StreamlitServiceError("Select candidate IDs from the current ranking.")
+    if first_id == second_id:
+        raise StreamlitServiceError("Select two different candidate IDs to compare.")
+    return first_id, second_id
