@@ -1,13 +1,28 @@
-Machine Learning Engineer
+Business Intelligence Analyst
 
-We are seeking an engineer to build and evaluate practical machine-learning
-systems and text-processing workflows.
+Role overview
+The Business Intelligence Analyst turns operational and customer data into
+clear, trustworthy reporting. This role partners with operations, product and
+finance teams to define useful measures, maintain dashboards and explain
+performance trends to decision makers.
 
-Required skills:
-- Python
-- Machine Learning
-- scikit-learn
-- SQL
+Responsibilities
+- Build and maintain Power BI dashboards and recurring management reports.
+- Query relational data with SQL and reconcile key figures with Microsoft Excel.
+- Define and document KPIs with business stakeholders.
+- Investigate data-quality issues and explain trends using sound statistical
+  reasoning.
+- Present findings with clear data visualizations and concise written summaries.
+- Gather reporting requirements and translate them into tested BI deliverables.
+- Support data refresh and access workflows in a Microsoft Azure environment.
 
-Responsibilities include developing reproducible pipelines, communicating
-evaluation results, and collaborating with product and engineering teams.
+Required qualifications
+- Practical experience with SQL, Power BI and Microsoft Excel.
+- Experience designing dashboards and communicating data insights.
+- Strong data visualization and analytical problem-solving skills.
+- Ability to gather requirements and collaborate across business teams.
+
+Preferred qualifications
+- Experience with Tableau, Python or relational database design.
+- Familiarity with descriptive statistics and data-quality validation.
+- Exposure to Azure data services or cloud-based reporting workflows.
