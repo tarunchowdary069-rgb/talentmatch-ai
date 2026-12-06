@@ -1,50 +1,587 @@
 [
   {
     "name": "Python",
+    "category": "programming",
     "aliases": ["Python 3"]
   },
   {
-    "name": "Machine Learning",
-    "aliases": ["ML", "statistical learning"]
+    "name": "Java",
+    "category": "programming",
+    "aliases": []
   },
   {
-    "name": "scikit-learn",
-    "aliases": ["sklearn"]
+    "name": "JavaScript",
+    "category": "programming",
+    "aliases": ["ECMAScript"]
   },
   {
-    "name": "Natural Language Processing",
-    "aliases": ["NLP"]
+    "name": "TypeScript",
+    "category": "programming",
+    "aliases": []
+  },
+  {
+    "name": "C",
+    "category": "programming",
+    "aliases": ["C language"]
+  },
+  {
+    "name": "C++",
+    "category": "programming",
+    "aliases": ["CPP"]
+  },
+  {
+    "name": "C#",
+    "category": "programming",
+    "aliases": ["C Sharp"]
+  },
+  {
+    "name": "Go",
+    "category": "programming",
+    "aliases": ["Golang"]
+  },
+  {
+    "name": "Rust",
+    "category": "programming",
+    "aliases": []
+  },
+  {
+    "name": "Ruby",
+    "category": "programming",
+    "aliases": []
+  },
+  {
+    "name": "PHP",
+    "category": "programming",
+    "aliases": []
+  },
+  {
+    "name": "Swift",
+    "category": "programming",
+    "aliases": []
+  },
+  {
+    "name": "Kotlin",
+    "category": "programming",
+    "aliases": []
+  },
+  {
+    "name": "Scala",
+    "category": "programming",
+    "aliases": []
+  },
+  {
+    "name": "R",
+    "category": "programming",
+    "aliases": ["R language"]
+  },
+  {
+    "name": "Bash",
+    "category": "programming",
+    "aliases": ["Bash scripting"]
+  },
+  {
+    "name": "PowerShell",
+    "category": "programming",
+    "aliases": []
+  },
+  {
+    "name": ".NET",
+    "category": "programming",
+    "aliases": ["dotnet", "Dot Net"]
   },
   {
     "name": "SQL",
+    "category": "databases",
     "aliases": ["Structured Query Language"]
   },
   {
-    "name": "FastAPI",
+    "name": "PostgreSQL",
+    "category": "databases",
+    "aliases": ["Postgres", "Postgre"]
+  },
+  {
+    "name": "MySQL",
+    "category": "databases",
     "aliases": []
+  },
+  {
+    "name": "Microsoft SQL Server",
+    "category": "databases",
+    "aliases": ["MS SQL Server", "MSSQL"]
+  },
+  {
+    "name": "SQLite",
+    "category": "databases",
+    "aliases": []
+  },
+  {
+    "name": "Oracle Database",
+    "category": "databases",
+    "aliases": ["Oracle DB"]
+  },
+  {
+    "name": "MongoDB",
+    "category": "databases",
+    "aliases": ["Mongo"]
+  },
+  {
+    "name": "Redis",
+    "category": "databases",
+    "aliases": []
+  },
+  {
+    "name": "Apache Cassandra",
+    "category": "databases",
+    "aliases": ["Cassandra"]
+  },
+  {
+    "name": "Elasticsearch",
+    "category": "databases",
+    "aliases": ["Elastic Search"]
+  },
+  {
+    "name": "Snowflake",
+    "category": "databases",
+    "aliases": []
+  },
+  {
+    "name": "Google BigQuery",
+    "category": "databases",
+    "aliases": ["BigQuery"]
+  },
+  {
+    "name": "Amazon Redshift",
+    "category": "databases",
+    "aliases": ["Redshift"]
+  },
+  {
+    "name": "Microsoft Excel",
+    "category": "analytics_and_bi",
+    "aliases": ["MS Excel", "Excel"]
+  },
+  {
+    "name": "Power BI",
+    "category": "analytics_and_bi",
+    "aliases": ["powerbi", "power-bi"]
+  },
+  {
+    "name": "Tableau",
+    "category": "analytics_and_bi",
+    "aliases": []
+  },
+  {
+    "name": "Looker",
+    "category": "analytics_and_bi",
+    "aliases": []
+  },
+  {
+    "name": "Qlik Sense",
+    "category": "analytics_and_bi",
+    "aliases": ["QlikSense"]
+  },
+  {
+    "name": "Apache Superset",
+    "category": "analytics_and_bi",
+    "aliases": ["Superset"]
+  },
+  {
+    "name": "Data Visualization",
+    "category": "analytics_and_bi",
+    "aliases": ["Data Viz"]
+  },
+  {
+    "name": "Business Intelligence",
+    "category": "analytics_and_bi",
+    "aliases": []
+  },
+  {
+    "name": "Statistical Analysis",
+    "category": "analytics_and_bi",
+    "aliases": ["Statistics"]
+  },
+  {
+    "name": "A/B Testing",
+    "category": "analytics_and_bi",
+    "aliases": ["AB Testing", "Split Testing"]
+  },
+  {
+    "name": "Google Analytics",
+    "category": "analytics_and_bi",
+    "aliases": ["GA4", "Google Analytics 4"]
+  },
+  {
+    "name": "Microsoft Power Query",
+    "category": "analytics_and_bi",
+    "aliases": ["Power Query"]
+  },
+  {
+    "name": "Machine Learning",
+    "category": "machine_learning",
+    "aliases": ["ML", "Statistical Learning"]
+  },
+  {
+    "name": "Deep Learning",
+    "category": "machine_learning",
+    "aliases": ["DL"]
+  },
+  {
+    "name": "Natural Language Processing",
+    "category": "machine_learning",
+    "aliases": ["NLP"]
+  },
+  {
+    "name": "scikit-learn",
+    "category": "machine_learning",
+    "aliases": ["sklearn", "scikit learn"]
+  },
+  {
+    "name": "TensorFlow",
+    "category": "machine_learning",
+    "aliases": []
+  },
+  {
+    "name": "PyTorch",
+    "category": "machine_learning",
+    "aliases": []
+  },
+  {
+    "name": "Keras",
+    "category": "machine_learning",
+    "aliases": []
+  },
+  {
+    "name": "XGBoost",
+    "category": "machine_learning",
+    "aliases": ["Extreme Gradient Boosting"]
+  },
+  {
+    "name": "Hugging Face Transformers",
+    "category": "machine_learning",
+    "aliases": ["Transformers"]
+  },
+  {
+    "name": "Computer Vision",
+    "category": "machine_learning",
+    "aliases": ["CV"]
+  },
+  {
+    "name": "MLOps",
+    "category": "machine_learning",
+    "aliases": ["Machine Learning Operations"]
+  },
+  {
+    "name": "Feature Engineering",
+    "category": "machine_learning",
+    "aliases": []
+  },
+  {
+    "name": "Model Evaluation",
+    "category": "machine_learning",
+    "aliases": ["Model Validation"]
+  },
+  {
+    "name": "Generative AI",
+    "category": "machine_learning",
+    "aliases": ["GenAI"]
+  },
+  {
+    "name": "Large Language Models",
+    "category": "machine_learning",
+    "aliases": ["LLMs", "Large Language Model"]
+  },
+  {
+    "name": "Amazon Web Services",
+    "category": "cloud_and_devops",
+    "aliases": ["AWS"]
+  },
+  {
+    "name": "Microsoft Azure",
+    "category": "cloud_and_devops",
+    "aliases": ["Azure"]
+  },
+  {
+    "name": "Google Cloud Platform",
+    "category": "cloud_and_devops",
+    "aliases": ["GCP", "Google Cloud"]
   },
   {
     "name": "Docker",
+    "category": "cloud_and_devops",
     "aliases": []
   },
   {
-    "name": "Git",
+    "name": "Kubernetes",
+    "category": "cloud_and_devops",
+    "aliases": ["K8s"]
+  },
+  {
+    "name": "Terraform",
+    "category": "cloud_and_devops",
     "aliases": []
   },
   {
-    "name": "Streamlit",
+    "name": "Ansible",
+    "category": "cloud_and_devops",
     "aliases": []
   },
   {
-    "name": "spaCy",
-    "aliases": ["Spacy"]
+    "name": "Jenkins",
+    "category": "cloud_and_devops",
+    "aliases": []
   },
   {
-    "name": "PyMuPDF",
-    "aliases": ["fitz"]
+    "name": "GitHub Actions",
+    "category": "cloud_and_devops",
+    "aliases": []
   },
   {
-    "name": "python-docx",
-    "aliases": ["python docx"]
+    "name": "GitLab CI/CD",
+    "category": "cloud_and_devops",
+    "aliases": ["GitLab CI"]
+  },
+  {
+    "name": "CI/CD",
+    "category": "cloud_and_devops",
+    "aliases": ["Continuous Integration", "Continuous Delivery"]
+  },
+  {
+    "name": "Linux",
+    "category": "cloud_and_devops",
+    "aliases": []
+  },
+  {
+    "name": "Prometheus",
+    "category": "cloud_and_devops",
+    "aliases": []
+  },
+  {
+    "name": "Grafana",
+    "category": "cloud_and_devops",
+    "aliases": []
+  },
+  {
+    "name": "HTML",
+    "category": "web_development",
+    "aliases": ["HTML5"]
+  },
+  {
+    "name": "CSS",
+    "category": "web_development",
+    "aliases": ["CSS3"]
+  },
+  {
+    "name": "React.js",
+    "category": "web_development",
+    "aliases": ["React", "ReactJS"]
+  },
+  {
+    "name": "Angular",
+    "category": "web_development",
+    "aliases": ["AngularJS"]
+  },
+  {
+    "name": "Vue.js",
+    "category": "web_development",
+    "aliases": ["Vue", "VueJS"]
+  },
+  {
+    "name": "Next.js",
+    "category": "web_development",
+    "aliases": ["NextJS"]
+  },
+  {
+    "name": "Node.js",
+    "category": "web_development",
+    "aliases": ["NodeJS", "nodejs"]
+  },
+  {
+    "name": "Express.js",
+    "category": "web_development",
+    "aliases": ["Express"]
+  },
+  {
+    "name": "FastAPI",
+    "category": "web_development",
+    "aliases": []
+  },
+  {
+    "name": "Flask",
+    "category": "web_development",
+    "aliases": []
+  },
+  {
+    "name": "Django",
+    "category": "web_development",
+    "aliases": []
+  },
+  {
+    "name": "Spring Boot",
+    "category": "web_development",
+    "aliases": []
+  },
+  {
+    "name": "ASP.NET Core",
+    "category": "web_development",
+    "aliases": ["ASP.NET"]
+  },
+  {
+    "name": "REST API",
+    "category": "web_development",
+    "aliases": ["RESTful API", "REST"]
+  },
+  {
+    "name": "GraphQL",
+    "category": "web_development",
+    "aliases": []
+  },
+  {
+    "name": "Business Analysis",
+    "category": "business_analysis",
+    "aliases": []
+  },
+  {
+    "name": "Requirements Gathering",
+    "category": "business_analysis",
+    "aliases": []
+  },
+  {
+    "name": "Requirements Analysis",
+    "category": "business_analysis",
+    "aliases": []
+  },
+  {
+    "name": "Process Mapping",
+    "category": "business_analysis",
+    "aliases": []
+  },
+  {
+    "name": "BPMN",
+    "category": "business_analysis",
+    "aliases": ["Business Process Model and Notation"]
+  },
+  {
+    "name": "User Stories",
+    "category": "business_analysis",
+    "aliases": ["User Story"]
+  },
+  {
+    "name": "Use Case Modeling",
+    "category": "business_analysis",
+    "aliases": ["Use Case Analysis"]
+  },
+  {
+    "name": "Stakeholder Management",
+    "category": "business_analysis",
+    "aliases": []
+  },
+  {
+    "name": "Gap Analysis",
+    "category": "business_analysis",
+    "aliases": []
+  },
+  {
+    "name": "Business Process Improvement",
+    "category": "business_analysis",
+    "aliases": ["Process Improvement"]
+  },
+  {
+    "name": "Project Management",
+    "category": "project_management",
+    "aliases": []
+  },
+  {
+    "name": "Agile",
+    "category": "project_management",
+    "aliases": ["Agile Methodology"]
+  },
+  {
+    "name": "Scrum",
+    "category": "project_management",
+    "aliases": []
+  },
+  {
+    "name": "Kanban",
+    "category": "project_management",
+    "aliases": []
+  },
+  {
+    "name": "Jira",
+    "category": "project_management",
+    "aliases": []
+  },
+  {
+    "name": "Confluence",
+    "category": "project_management",
+    "aliases": []
+  },
+  {
+    "name": "Waterfall",
+    "category": "project_management",
+    "aliases": ["Waterfall Methodology"]
+  },
+  {
+    "name": "Risk Management",
+    "category": "project_management",
+    "aliases": []
+  },
+  {
+    "name": "Project Planning",
+    "category": "project_management",
+    "aliases": []
+  },
+  {
+    "name": "PMP",
+    "category": "project_management",
+    "aliases": ["Project Management Professional"]
+  },
+  {
+    "name": "Communication",
+    "category": "communication",
+    "aliases": ["Communication Skills"]
+  },
+  {
+    "name": "Written Communication",
+    "category": "communication",
+    "aliases": ["Written Skills"]
+  },
+  {
+    "name": "Verbal Communication",
+    "category": "communication",
+    "aliases": ["Oral Communication"]
+  },
+  {
+    "name": "Presentation Skills",
+    "category": "communication",
+    "aliases": ["Presentations"]
+  },
+  {
+    "name": "Technical Writing",
+    "category": "communication",
+    "aliases": []
+  },
+  {
+    "name": "Negotiation",
+    "category": "communication",
+    "aliases": []
+  },
+  {
+    "name": "Teamwork",
+    "category": "communication",
+    "aliases": ["Team Work"]
+  },
+  {
+    "name": "Collaboration",
+    "category": "communication",
+    "aliases": []
+  },
+  {
+    "name": "Leadership",
+    "category": "communication",
+    "aliases": []
+  },
+  {
+    "name": "Conflict Resolution",
+    "category": "communication",
+    "aliases": []
   }
 ]
